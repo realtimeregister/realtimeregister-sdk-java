@@ -1,0 +1,37 @@
+# Hand-managed (survives generation): files the generator would emit that this
+# repository does not want. The maven pom is the one build the client ships.
+git_push.sh
+.travis.yml
+# the generator's github workflow; .github/workflows/release.yml and CONTRIBUTING.md are
+# hand-written, for the public repository this client is mirrored to
+.github/*
+.github/**
+CONTRIBUTING.md
+build.gradle
+build.sbt
+gradle/*
+gradle/**
+gradlew
+gradlew.bat
+gradle.properties
+settings.gradle
+src/test/*
+src/test/**
+# stock plumbing this client does not use: the process-global default client, gzip, an
+# android manifest, the auth package (ApiClient sends the key itself), progress callbacks,
+# server lists and the string helper
+src/main/java/com/realtimeregister/Configuration.java
+src/main/java/com/realtimeregister/GzipRequestInterceptor.java
+src/main/AndroidManifest.xml
+src/main/java/com/realtimeregister/auth/*
+src/main/java/com/realtimeregister/auth/**
+src/main/java/com/realtimeregister/ApiCallback.java
+src/main/java/com/realtimeregister/ProgressRequestBody.java
+src/main/java/com/realtimeregister/ProgressResponseBody.java
+src/main/java/com/realtimeregister/ServerConfiguration.java
+src/main/java/com/realtimeregister/ServerVariable.java
+src/main/java/com/realtimeregister/StringUtil.java
+# the base of oneOf/anyOf wrappers, of which the spec has none
+src/main/java/com/realtimeregister/model/AbstractOpenApiSchema.java
+# the generator's own copy of the spec, which nothing reads and no package ships
+api/openapi.yaml
