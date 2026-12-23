@@ -1,5 +1,5 @@
 /*
- * Realtime Register API client, for version 2.18.0 of the api.
+ * Realtime Register API client, for version 2.18.1 of the api.
  * Generated from the api's description: a change belongs there, not here.
  */
 
@@ -93,6 +93,12 @@ public final class RegistryAccountFilter {
    */
   public static final com.realtimeregister.Filter.BooleanField<RegistryAccountFilter> sendErrpNotifications =
       new com.realtimeregister.Filter.BooleanField<RegistryAccountFilter>("sendErrpNotifications");
+
+  /**
+   * <code>showRdapReseller</code>, a boolean. The listing can also order by it.
+   */
+  public static final com.realtimeregister.Filter.BooleanField<RegistryAccountFilter> showRdapReseller =
+      new com.realtimeregister.Filter.BooleanField<RegistryAccountFilter>("showRdapReseller");
 
   /**
    * <code>ianaId</code>, an integer. The listing can also order by it.

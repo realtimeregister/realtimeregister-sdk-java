@@ -1,5 +1,5 @@
 /*
- * Realtime Register API client, for version 2.18.0 of the api.
+ * Realtime Register API client, for version 2.18.1 of the api.
  * Generated from the api's description: a change belongs there, not here.
  */
 
@@ -53,6 +53,11 @@ public class ObjectExists extends SrsError {
   @SerializedName(SERIALIZED_NAME_IDENTIFIER)
   private String identifier;
 
+  static final String SERIALIZED_NAME_PROCESS_ID = "processId";
+  @SerializedName(SERIALIZED_NAME_PROCESS_ID)
+  @Nullable
+  private Long processId;
+
   public ObjectExists() {
   }
 
@@ -92,6 +97,25 @@ public class ObjectExists extends SrsError {
   }
 
 
+  public ObjectExists processId(@Nullable Long processId) {
+    this.processId = processId;
+    return this;
+  }
+
+  /**
+   * The id of the conflicting process, when the existing object is a process of the same customer
+   * @return processId
+   */
+  @Nullable
+  public Long getProcessId() {
+    return processId;
+  }
+
+  public void setProcessId(@Nullable Long processId) {
+    this.processId = processId;
+  }
+
+
 
   @Override
   public boolean equals(@Nullable Object o) {
@@ -104,12 +128,13 @@ public class ObjectExists extends SrsError {
     ObjectExists objectExists = (ObjectExists) o;
     return Objects.equals(this.objectType, objectExists.objectType) &&
         Objects.equals(this.identifier, objectExists.identifier) &&
+        Objects.equals(this.processId, objectExists.processId) &&
         super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(objectType, identifier, super.hashCode());
+    return Objects.hash(objectType, identifier, processId, super.hashCode());
   }
 
   @Override
@@ -119,6 +144,7 @@ public class ObjectExists extends SrsError {
     sb.append("    ").append(toIndentedString(super.toString())).append("\n");
     sb.append("    objectType: ").append(toIndentedString(objectType)).append("\n");
     sb.append("    identifier: ").append(toIndentedString(identifier)).append("\n");
+    sb.append("    processId: ").append(toIndentedString(processId)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -137,7 +163,7 @@ public class ObjectExists extends SrsError {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("type", "message", "objectType", "identifier"));
+    openapiFields = new HashSet<String>(Arrays.asList("type", "message", "objectType", "identifier", "processId"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("objectType", "identifier", "type", "message"));

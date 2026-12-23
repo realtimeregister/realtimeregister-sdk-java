@@ -539,6 +539,7 @@ src/main/java/com/realtimeregister/model/ValidateContactCommand.java
 src/main/java/com/realtimeregister/model/ValidateContactNotification.java
 src/main/java/com/realtimeregister/model/ValidateContactNotificationPayload.java
 src/main/java/com/realtimeregister/model/ValidateContactProcess.java
+src/main/java/com/realtimeregister/model/ValidateContactVerificationCommand.java
 src/main/java/com/realtimeregister/model/ValidationCategoriesList.java
 src/main/java/com/realtimeregister/model/ValidationCategory.java
 src/main/java/com/realtimeregister/model/ValidationCategoryFields.java

@@ -1270,6 +1270,9 @@ public final class ModelAdapters {
     builder.registerTypeAdapterFactory(new ValidateContactProcess.CustomTypeAdapterFactory());
 
 
+    builder.registerTypeAdapterFactory(new ValidateContactVerificationCommand.CustomTypeAdapterFactory());
+
+
     builder.registerTypeAdapterFactory(new ValidationCategoriesList.CustomTypeAdapterFactory());
 
 

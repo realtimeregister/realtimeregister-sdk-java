@@ -1,5 +1,5 @@
 /*
- * Realtime Register API client, for version 2.18.0 of the api.
+ * Realtime Register API client, for version 2.18.1 of the api.
  * Generated from the api's description: a change belongs there, not here.
  */
 
@@ -303,7 +303,7 @@ public class InternalTransferDomainCommand {
 
   /**
    * The registration period in months, validation is TLD specific
-   * minimum: 1
+   * minimum: 0
    * @return period
    */
   @Nullable

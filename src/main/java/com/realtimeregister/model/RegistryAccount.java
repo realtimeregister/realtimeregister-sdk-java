@@ -1,5 +1,5 @@
 /*
- * Realtime Register API client, for version 2.18.0 of the api.
+ * Realtime Register API client, for version 2.18.1 of the api.
  * Generated from the api's description: a change belongs there, not here.
  */
 
@@ -62,6 +62,10 @@ public class RegistryAccount {
   static final String SERIALIZED_NAME_SEND_ERRP_NOTIFICATIONS = "sendErrpNotifications";
   @SerializedName(SERIALIZED_NAME_SEND_ERRP_NOTIFICATIONS)
   private Boolean sendErrpNotifications;
+
+  static final String SERIALIZED_NAME_SHOW_RDAP_RESELLER = "showRdapReseller";
+  @SerializedName(SERIALIZED_NAME_SHOW_RDAP_RESELLER)
+  private Boolean showRdapReseller;
 
   static final String SERIALIZED_NAME_TLDS = "tlds";
   @SerializedName(SERIALIZED_NAME_TLDS)
@@ -185,6 +189,24 @@ public class RegistryAccount {
 
   public void setSendErrpNotifications(Boolean sendErrpNotifications) {
     this.sendErrpNotifications = sendErrpNotifications;
+  }
+
+
+  public RegistryAccount showRdapReseller(Boolean showRdapReseller) {
+    this.showRdapReseller = showRdapReseller;
+    return this;
+  }
+
+  /**
+   * Whether or not the reseller is shown in RDAP responses
+   * @return showRdapReseller
+   */
+  public Boolean getShowRdapReseller() {
+    return showRdapReseller;
+  }
+
+  public void setShowRdapReseller(Boolean showRdapReseller) {
+    this.showRdapReseller = showRdapReseller;
   }
 
 
@@ -414,6 +436,7 @@ public class RegistryAccount {
         Objects.equals(this.loginName, registryAccount.loginName) &&
         Objects.equals(this.sendWdrpNotifications, registryAccount.sendWdrpNotifications) &&
         Objects.equals(this.sendErrpNotifications, registryAccount.sendErrpNotifications) &&
+        Objects.equals(this.showRdapReseller, registryAccount.showRdapReseller) &&
         Objects.equals(this.tlds, registryAccount.tlds) &&
         Objects.equals(this.ianaId, registryAccount.ianaId) &&
         Objects.equals(this.registrarIdentifier, registryAccount.registrarIdentifier) &&
@@ -429,7 +452,7 @@ public class RegistryAccount {
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, loginName, sendWdrpNotifications, sendErrpNotifications, tlds, ianaId, registrarIdentifier, registrarSignature, renamedHostDomain, validationCategory, registrantChangeApprovalRequired, registrantChangeTransferLock, allowDesignatedAgent, owner, registry);
+    return Objects.hash(name, loginName, sendWdrpNotifications, sendErrpNotifications, showRdapReseller, tlds, ianaId, registrarIdentifier, registrarSignature, renamedHostDomain, validationCategory, registrantChangeApprovalRequired, registrantChangeTransferLock, allowDesignatedAgent, owner, registry);
   }
 
   @Override
@@ -440,6 +463,7 @@ public class RegistryAccount {
     sb.append("    loginName: ").append(toIndentedString(loginName)).append("\n");
     sb.append("    sendWdrpNotifications: ").append(toIndentedString(sendWdrpNotifications)).append("\n");
     sb.append("    sendErrpNotifications: ").append(toIndentedString(sendErrpNotifications)).append("\n");
+    sb.append("    showRdapReseller: ").append(toIndentedString(showRdapReseller)).append("\n");
     sb.append("    tlds: ").append(toIndentedString(tlds)).append("\n");
     sb.append("    ianaId: ").append(toIndentedString(ianaId)).append("\n");
     sb.append("    registrarIdentifier: ").append(toIndentedString(registrarIdentifier)).append("\n");
@@ -469,10 +493,10 @@ public class RegistryAccount {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("name", "loginName", "sendWdrpNotifications", "sendErrpNotifications", "tlds", "ianaId", "registrarIdentifier", "registrarSignature", "renamedHostDomain", "validationCategory", "registrantChangeApprovalRequired", "registrantChangeTransferLock", "allowDesignatedAgent", "owner", "registry"));
+    openapiFields = new HashSet<String>(Arrays.asList("name", "loginName", "sendWdrpNotifications", "sendErrpNotifications", "showRdapReseller", "tlds", "ianaId", "registrarIdentifier", "registrarSignature", "renamedHostDomain", "validationCategory", "registrantChangeApprovalRequired", "registrantChangeTransferLock", "allowDesignatedAgent", "owner", "registry"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("name", "loginName", "sendWdrpNotifications", "sendErrpNotifications", "registrantChangeApprovalRequired", "registrantChangeTransferLock", "allowDesignatedAgent", "owner", "registry"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("name", "loginName", "sendWdrpNotifications", "sendErrpNotifications", "showRdapReseller", "registrantChangeApprovalRequired", "registrantChangeTransferLock", "allowDesignatedAgent", "owner", "registry"));
   }
 
   /**

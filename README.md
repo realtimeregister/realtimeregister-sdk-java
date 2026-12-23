@@ -3,7 +3,7 @@
 The Java client of the [Realtime Register API](https://realtimeregister.com/docs/api/): domains,
 contacts, DNS, SSL certificates, processes and the rest, as typed methods on one client.
 
-- API version: 2.18.0
+- API version: 2.18.1
 
 ## Installation
 
@@ -23,7 +23,7 @@ From Maven Central:
 <dependency>
   <groupId>com.realtimeregister</groupId>
   <artifactId>realtimeregister-java</artifactId>
-  <version>0.1.0</version>
+  <version>0.1.1</version>
 </dependency>
 ```
 

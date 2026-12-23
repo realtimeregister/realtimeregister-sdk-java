@@ -1,5 +1,5 @@
 /*
- * Realtime Register API client, for version 2.18.0 of the api.
+ * Realtime Register API client, for version 2.18.1 of the api.
  * Generated from the api's description: a change belongs there, not here.
  */
 
@@ -48,12 +48,13 @@ import java.util.Set;
 public class UpdateContactRegistryPropertiesCommand {
   static final String SERIALIZED_NAME_PROPERTIES = "properties";
   @SerializedName(SERIALIZED_NAME_PROPERTIES)
+  @Nullable
   private Map<String, String> properties;
 
   public UpdateContactRegistryPropertiesCommand() {
   }
 
-  public UpdateContactRegistryPropertiesCommand properties(Map<String, String> properties) {
+  public UpdateContactRegistryPropertiesCommand properties(@Nullable Map<String, String> properties) {
     this.properties = properties;
     return this;
   }
@@ -67,14 +68,15 @@ public class UpdateContactRegistryPropertiesCommand {
   }
 
   /**
-   * Contact registry properties, map of property name and property value
+   * Contact registry properties, map of property name and property value. Existing properties that are not in the map are removed, all of them when it is empty or omitted
    * @return properties
    */
+  @Nullable
   public Map<String, String> getProperties() {
     return properties;
   }
 
-  public void setProperties(Map<String, String> properties) {
+  public void setProperties(@Nullable Map<String, String> properties) {
     this.properties = properties;
   }
 
@@ -123,7 +125,7 @@ public class UpdateContactRegistryPropertiesCommand {
     openapiFields = new HashSet<String>(Arrays.asList("properties"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("properties"));
+    openapiRequiredFields = new HashSet<String>(0);
   }
 
   /**
@@ -136,13 +138,6 @@ public class UpdateContactRegistryPropertiesCommand {
       if (jsonElement == null) {
         if (!UpdateContactRegistryPropertiesCommand.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
           throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in UpdateContactRegistryPropertiesCommand is not found in the empty JSON string", UpdateContactRegistryPropertiesCommand.openapiRequiredFields.toString()));
-        }
-      }
-
-      // check to make sure all required properties/fields are present in the JSON string
-      for (String requiredField : UpdateContactRegistryPropertiesCommand.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();

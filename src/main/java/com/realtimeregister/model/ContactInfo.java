@@ -1,5 +1,5 @@
 /*
- * Realtime Register API client, for version 2.18.0 of the api.
+ * Realtime Register API client, for version 2.18.1 of the api.
  * Generated from the api's description: a change belongs there, not here.
  */
 
@@ -126,6 +126,7 @@ public class ContactInfo {
 
   static final String SERIALIZED_NAME_AUTHCODE = "authcode";
   @SerializedName(SERIALIZED_NAME_AUTHCODE)
+  @Nullable
   private String authcode;
 
   static final String SERIALIZED_NAME_REGISTRAR = "registrar";
@@ -444,20 +445,21 @@ public class ContactInfo {
   }
 
 
-  public ContactInfo authcode(String authcode) {
+  public ContactInfo authcode(@Nullable String authcode) {
     this.authcode = authcode;
     return this;
   }
 
   /**
-   * Registry contact auth code
+   * Registry contact auth code, when the registry has one
    * @return authcode
    */
+  @Nullable
   public String getAuthcode() {
     return authcode;
   }
 
-  public void setAuthcode(String authcode) {
+  public void setAuthcode(@Nullable String authcode) {
     this.authcode = authcode;
   }
 
@@ -557,7 +559,7 @@ public class ContactInfo {
     openapiFields = new HashSet<String>(Arrays.asList("organization", "name", "addressLine", "postalCode", "city", "state", "country", "email", "voice", "fax", "properties", "postalInfoType", "internationalizedPostalInfo", "status", "id", "authcode", "registrar"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("id", "authcode"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("id"));
   }
 
   /**
@@ -626,7 +628,7 @@ public class ContactInfo {
       if (!jsonObj.get("id").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("id").toString()));
       }
-      if (!jsonObj.get("authcode").isJsonPrimitive()) {
+      if ((jsonObj.get("authcode") != null && !jsonObj.get("authcode").isJsonNull()) && !jsonObj.get("authcode").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `authcode` to be a primitive type in the JSON string but got `%s`", jsonObj.get("authcode").toString()));
       }
       if ((jsonObj.get("registrar") != null && !jsonObj.get("registrar").isJsonNull()) && !jsonObj.get("registrar").isJsonPrimitive()) {

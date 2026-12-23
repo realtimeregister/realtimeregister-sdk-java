@@ -1,5 +1,5 @@
 /*
- * Realtime Register API client, for version 2.18.0 of the api.
+ * Realtime Register API client, for version 2.18.1 of the api.
  * Generated from the api's description: a change belongs there, not here.
  */
 
@@ -424,7 +424,7 @@ public class SparseDnsZone {
   }
 
   /**
-   * The email address of the hostmaster
+   * The email address of the hostmaster, absent on a zone with a master when records have not yet been synced
    * @return hostMaster
    */
   @Nullable
@@ -443,7 +443,7 @@ public class SparseDnsZone {
   }
 
   /**
-   * The time when the slave will try to refresh the zone from the master, in seconds
+   * The time when the slave will try to refresh the zone from the master, in seconds, absent on a zone with a master when records have not yet been synced
    * @return refresh
    */
   @Nullable
@@ -462,7 +462,7 @@ public class SparseDnsZone {
   }
 
   /**
-   * The time between retries if the slave (secondary) fails to contact the master when refresh has expired, in seconds
+   * The time between retries if the slave (secondary) fails to contact the master when refresh has expired, in seconds, absent on a zone with a master when records have not yet been synced
    * @return retry
    */
   @Nullable
@@ -481,7 +481,7 @@ public class SparseDnsZone {
   }
 
   /**
-   * Indicates when the zone data is no longer authoritative, in seconds
+   * Indicates when the zone data is no longer authoritative, in seconds, absent on a zone with a master when records have not yet been synced
    * @return expire
    */
   @Nullable
@@ -500,7 +500,7 @@ public class SparseDnsZone {
   }
 
   /**
-   * The duration that the record may be cached, in seconds
+   * The duration that the record may be cached, in seconds, absent on a zone with a master when records have not yet been synced
    * @return ttl
    */
   @Nullable
@@ -527,7 +527,7 @@ public class SparseDnsZone {
   }
 
   /**
-   * The default DNS records of the zone
+   * The default DNS records of the zone, absent on a zone with a master when records have not yet been synced
    * @return defaultRecords
    */
   @Nullable

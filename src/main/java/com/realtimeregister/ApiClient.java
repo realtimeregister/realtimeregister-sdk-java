@@ -1,5 +1,5 @@
 /*
- * Realtime Register API client, for version 2.18.0 of the api.
+ * Realtime Register API client, for version 2.18.1 of the api.
  * Generated from the api's description: a change belongs there, not here.
  */
 
@@ -39,7 +39,7 @@ final class ApiClient {
      */
     enum Export { REQUEST }
 
-    private static final String USER_AGENT = "rtr-java/0.1.0";
+    private static final String USER_AGENT = "rtr-java/0.1.1";
 
     private final OkHttpClient httpClient;
     private final OkHttpClient commandHttpClient;

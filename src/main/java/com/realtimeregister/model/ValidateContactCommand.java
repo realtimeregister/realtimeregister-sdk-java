@@ -1,5 +1,5 @@
 /*
- * Realtime Register API client, for version 2.18.0 of the api.
+ * Realtime Register API client, for version 2.18.1 of the api.
  * Generated from the api's description: a change belongs there, not here.
  */
 
@@ -13,9 +13,12 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
+import com.realtimeregister.model.ValidateContactVerificationCommand;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Set;
 
 import com.google.gson.Gson;
@@ -51,6 +54,11 @@ public class ValidateContactCommand {
   @Nullable
   private Set<String> categories;
 
+  static final String SERIALIZED_NAME_VERIFICATIONS = "verifications";
+  @SerializedName(SERIALIZED_NAME_VERIFICATIONS)
+  @Nullable
+  private List<ValidateContactVerificationCommand> verifications;
+
   public ValidateContactCommand() {
   }
 
@@ -81,6 +89,33 @@ public class ValidateContactCommand {
   }
 
 
+  public ValidateContactCommand verifications(@Nullable List<ValidateContactVerificationCommand> verifications) {
+    this.verifications = verifications;
+    return this;
+  }
+
+  public ValidateContactCommand addVerificationsItem(ValidateContactVerificationCommand verificationsItem) {
+    if (this.verifications == null) {
+      this.verifications = new ArrayList<>();
+    }
+    this.verifications.add(verificationsItem);
+    return this;
+  }
+
+  /**
+   * List of verifications to request, may be omitted when categories are given
+   * @return verifications
+   */
+  @Nullable
+  public List<ValidateContactVerificationCommand> getVerifications() {
+    return verifications;
+  }
+
+  public void setVerifications(@Nullable List<ValidateContactVerificationCommand> verifications) {
+    this.verifications = verifications;
+  }
+
+
 
   @Override
   public boolean equals(@Nullable Object o) {
@@ -91,12 +126,13 @@ public class ValidateContactCommand {
       return false;
     }
     ValidateContactCommand validateContactCommand = (ValidateContactCommand) o;
-    return Objects.equals(this.categories, validateContactCommand.categories);
+    return Objects.equals(this.categories, validateContactCommand.categories) &&
+        Objects.equals(this.verifications, validateContactCommand.verifications);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(categories);
+    return Objects.hash(categories, verifications);
   }
 
   @Override
@@ -104,6 +140,7 @@ public class ValidateContactCommand {
     StringBuilder sb = new StringBuilder();
     sb.append("class ValidateContactCommand {\n");
     sb.append("    categories: ").append(toIndentedString(categories)).append("\n");
+    sb.append("    verifications: ").append(toIndentedString(verifications)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -122,7 +159,7 @@ public class ValidateContactCommand {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("categories"));
+    openapiFields = new HashSet<String>(Arrays.asList("categories", "verifications"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -144,6 +181,20 @@ public class ValidateContactCommand {
       // ensure the optional json data is an array if present
       if (jsonObj.get("categories") != null && !jsonObj.get("categories").isJsonNull() && !jsonObj.get("categories").isJsonArray()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `categories` to be an array in the JSON string but got `%s`", jsonObj.get("categories").toString()));
+      }
+      if (jsonObj.get("verifications") != null && !jsonObj.get("verifications").isJsonNull()) {
+        JsonArray jsonArrayverifications = jsonObj.getAsJsonArray("verifications");
+        if (jsonArrayverifications != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("verifications").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `verifications` to be an array in the JSON string but got `%s`", jsonObj.get("verifications").toString()));
+          }
+
+          // validate the optional field `verifications` (array)
+          for (int i = 0; i < jsonArrayverifications.size(); i++) {
+            ValidateContactVerificationCommand.validateJsonElement(jsonArrayverifications.get(i));
+          };
+        }
       }
   }
 

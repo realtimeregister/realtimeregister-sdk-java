@@ -1,5 +1,5 @@
 /*
- * Realtime Register API client, for version 2.18.0 of the api.
+ * Realtime Register API client, for version 2.18.1 of the api.
  * Generated from the api's description: a change belongs there, not here.
  */
 
@@ -112,26 +112,32 @@ public class DnsZone {
 
   static final String SERIALIZED_NAME_HOST_MASTER = "hostMaster";
   @SerializedName(SERIALIZED_NAME_HOST_MASTER)
+  @Nullable
   private String hostMaster;
 
   static final String SERIALIZED_NAME_REFRESH = "refresh";
   @SerializedName(SERIALIZED_NAME_REFRESH)
+  @Nullable
   private Integer refresh;
 
   static final String SERIALIZED_NAME_RETRY = "retry";
   @SerializedName(SERIALIZED_NAME_RETRY)
+  @Nullable
   private Integer retry;
 
   static final String SERIALIZED_NAME_EXPIRE = "expire";
   @SerializedName(SERIALIZED_NAME_EXPIRE)
+  @Nullable
   private Integer expire;
 
   static final String SERIALIZED_NAME_TTL = "ttl";
   @SerializedName(SERIALIZED_NAME_TTL)
+  @Nullable
   private Integer ttl;
 
   static final String SERIALIZED_NAME_DEFAULT_RECORDS = "defaultRecords";
   @SerializedName(SERIALIZED_NAME_DEFAULT_RECORDS)
+  @Nullable
   private List<DnsRecord> defaultRecords;
 
   static final String SERIALIZED_NAME_RECORDS = "records";
@@ -398,97 +404,102 @@ public class DnsZone {
   }
 
 
-  public DnsZone hostMaster(String hostMaster) {
+  public DnsZone hostMaster(@Nullable String hostMaster) {
     this.hostMaster = hostMaster;
     return this;
   }
 
   /**
-   * The email address of the hostmaster
+   * The email address of the hostmaster, absent on a zone with a master when records have not yet been synced
    * @return hostMaster
    */
+  @Nullable
   public String getHostMaster() {
     return hostMaster;
   }
 
-  public void setHostMaster(String hostMaster) {
+  public void setHostMaster(@Nullable String hostMaster) {
     this.hostMaster = hostMaster;
   }
 
 
-  public DnsZone refresh(Integer refresh) {
+  public DnsZone refresh(@Nullable Integer refresh) {
     this.refresh = refresh;
     return this;
   }
 
   /**
-   * The time when the slave will try to refresh the zone from the master, in seconds
+   * The time when the slave will try to refresh the zone from the master, in seconds, absent on a zone with a master when records have not yet been synced
    * @return refresh
    */
+  @Nullable
   public Integer getRefresh() {
     return refresh;
   }
 
-  public void setRefresh(Integer refresh) {
+  public void setRefresh(@Nullable Integer refresh) {
     this.refresh = refresh;
   }
 
 
-  public DnsZone retry(Integer retry) {
+  public DnsZone retry(@Nullable Integer retry) {
     this.retry = retry;
     return this;
   }
 
   /**
-   * The time between retries if the slave (secondary) fails to contact the master when refresh has expired, in seconds
+   * The time between retries if the slave (secondary) fails to contact the master when refresh has expired, in seconds, absent on a zone with a master when records have not yet been synced
    * @return retry
    */
+  @Nullable
   public Integer getRetry() {
     return retry;
   }
 
-  public void setRetry(Integer retry) {
+  public void setRetry(@Nullable Integer retry) {
     this.retry = retry;
   }
 
 
-  public DnsZone expire(Integer expire) {
+  public DnsZone expire(@Nullable Integer expire) {
     this.expire = expire;
     return this;
   }
 
   /**
-   * Indicates when the zone data is no longer authoritative, in seconds
+   * Indicates when the zone data is no longer authoritative, in seconds, absent on a zone with a master when records have not yet been synced
    * @return expire
    */
+  @Nullable
   public Integer getExpire() {
     return expire;
   }
 
-  public void setExpire(Integer expire) {
+  public void setExpire(@Nullable Integer expire) {
     this.expire = expire;
   }
 
 
-  public DnsZone ttl(Integer ttl) {
+  public DnsZone ttl(@Nullable Integer ttl) {
     this.ttl = ttl;
     return this;
   }
 
   /**
-   * The duration that the record may be cached, in seconds
+   * The duration that the record may be cached, in seconds, absent on a zone with a master when records have not yet been synced
    * @return ttl
    */
+  @Nullable
   public Integer getTtl() {
     return ttl;
   }
 
-  public void setTtl(Integer ttl) {
+  public void setTtl(@Nullable Integer ttl) {
     this.ttl = ttl;
   }
 
 
-  public DnsZone defaultRecords(List<DnsRecord> defaultRecords) {
+  public DnsZone defaultRecords(@Nullable List<DnsRecord> defaultRecords) {
     this.defaultRecords = defaultRecords;
     return this;
   }
@@ -502,14 +513,15 @@ public class DnsZone {
   }
 
   /**
-   * The default DNS records of the zone
+   * The default DNS records of the zone, absent on a zone with a master when records have not yet been synced
    * @return defaultRecords
    */
+  @Nullable
   public List<DnsRecord> getDefaultRecords() {
     return defaultRecords;
   }
 
-  public void setDefaultRecords(List<DnsRecord> defaultRecords) {
+  public void setDefaultRecords(@Nullable List<DnsRecord> defaultRecords) {
     this.defaultRecords = defaultRecords;
   }
 
@@ -623,7 +635,7 @@ public class DnsZone {
     openapiFields = new HashSet<String>(Arrays.asList("id", "createdDate", "updatedDate", "deletionDate", "customer", "name", "service", "template", "master", "ns", "keyData", "dnssec", "managed", "hostMaster", "refresh", "retry", "expire", "ttl", "defaultRecords", "records"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("id", "createdDate", "customer", "name", "service", "dnssec", "managed", "hostMaster", "refresh", "retry", "expire", "ttl", "defaultRecords"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("id", "createdDate", "customer", "name", "service", "dnssec", "managed"));
   }
 
   /**
@@ -678,17 +690,21 @@ public class DnsZone {
           };
         }
       }
-      if (!jsonObj.get("hostMaster").isJsonPrimitive()) {
+      if ((jsonObj.get("hostMaster") != null && !jsonObj.get("hostMaster").isJsonNull()) && !jsonObj.get("hostMaster").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `hostMaster` to be a primitive type in the JSON string but got `%s`", jsonObj.get("hostMaster").toString()));
       }
-      if (jsonObj.get("defaultRecords") != null) {
-        if (!jsonObj.get("defaultRecords").isJsonArray()) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `defaultRecords` to be an array in the JSON string but got `%s`", jsonObj.get("defaultRecords").toString()));
-        }
+      if (jsonObj.get("defaultRecords") != null && !jsonObj.get("defaultRecords").isJsonNull()) {
         JsonArray jsonArraydefaultRecords = jsonObj.getAsJsonArray("defaultRecords");
-        // validate the required field `defaultRecords` (array)
-        for (int i = 0; i < jsonArraydefaultRecords.size(); i++) {
-          DnsRecord.validateJsonElement(jsonArraydefaultRecords.get(i));
+        if (jsonArraydefaultRecords != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("defaultRecords").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `defaultRecords` to be an array in the JSON string but got `%s`", jsonObj.get("defaultRecords").toString()));
+          }
+
+          // validate the optional field `defaultRecords` (array)
+          for (int i = 0; i < jsonArraydefaultRecords.size(); i++) {
+            DnsRecord.validateJsonElement(jsonArraydefaultRecords.get(i));
+          };
         }
       }
       if (jsonObj.get("records") != null && !jsonObj.get("records").isJsonNull()) {

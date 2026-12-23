@@ -1,5 +1,5 @@
 /*
- * Realtime Register API client, for version 2.18.0 of the api.
+ * Realtime Register API client, for version 2.18.1 of the api.
  * Generated from the api's description: a change belongs there, not here.
  */
 
@@ -305,7 +305,7 @@ public class IncomingTransferDomainCommand {
 
   /**
    * The period to add to the domain during the transfer in months, defaults to the minimum period allowed by the registry
-   * minimum: 1
+   * minimum: 0
    * @return period
    */
   @Nullable

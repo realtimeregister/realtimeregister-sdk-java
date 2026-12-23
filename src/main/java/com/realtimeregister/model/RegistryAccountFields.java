@@ -1,5 +1,5 @@
 /*
- * Realtime Register API client, for version 2.18.0 of the api.
+ * Realtime Register API client, for version 2.18.1 of the api.
  * Generated from the api's description: a change belongs there, not here.
  */
 
@@ -37,6 +37,9 @@ public final class RegistryAccountFields {
 
   public static final com.realtimeregister.Filter.Selected<RegistryAccountFields> sendErrpNotifications =
       new com.realtimeregister.Filter.Selected<>("sendErrpNotifications");
+
+  public static final com.realtimeregister.Filter.Selected<RegistryAccountFields> showRdapReseller =
+      new com.realtimeregister.Filter.Selected<>("showRdapReseller");
 
   public static final com.realtimeregister.Filter.Selected<RegistryAccountFields> tlds =
       new com.realtimeregister.Filter.Selected<>("tlds");

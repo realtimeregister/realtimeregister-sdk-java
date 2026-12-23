@@ -1,5 +1,5 @@
 /*
- * Realtime Register API client, for version 2.18.0 of the api.
+ * Realtime Register API client, for version 2.18.1 of the api.
  * Generated from the api's description: a change belongs there, not here.
  */
 
@@ -85,6 +85,18 @@ public final class RegistryAccountOrder {
    */
   public static final com.realtimeregister.Filter.Order<RegistryAccountFilter> sendErrpNotificationsDesc =
       new com.realtimeregister.Filter.Order<>("-sendErrpNotifications");
+
+  /**
+   * By showRdapReseller, ascending.
+   */
+  public static final com.realtimeregister.Filter.Order<RegistryAccountFilter> showRdapReseller =
+      new com.realtimeregister.Filter.Order<>("showRdapReseller");
+
+  /**
+   * By showRdapReseller, descending.
+   */
+  public static final com.realtimeregister.Filter.Order<RegistryAccountFilter> showRdapResellerDesc =
+      new com.realtimeregister.Filter.Order<>("-showRdapReseller");
 
   /**
    * By ianaId, ascending.
